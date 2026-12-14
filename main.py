@@ -25,7 +25,7 @@ import os
 # still a fill-in: replace a default only when a product needs it.
 SLOTS = {
     "PRODUCT": "color+material+object",
-    "LIGHTING": "softbox 45-degree left, fill right, rim behind",
+    "LIGHTING": "softbox 45-degree left, fill card right, rim light behind",
     "BACKGROUND": "seamless matte white sweep",
     "ANGLE": "eye-level 45-degree hero, centered, whole product visible",
     "LENS": "85mm f/8, sharp front-to-back",
@@ -35,6 +35,8 @@ SLOTS = {
 # Fixed tail shared by template and example: shadow + exclusions that
 # keep a listing photo clean and comparable across products.
 TAIL = "soft shadow, no hands, text or props"
+MAX_CHARS = 780
+MAX_WORDS = 120
 
 
 def build_prompt(product: str) -> str:
@@ -67,9 +69,9 @@ def main() -> None:
     text = build_entry().strip()
 
     # Gate + brief checks, mirroring the sealed scorer's rules.
-    assert 1 <= len(text) <= 780, len(text)
+    assert 1 <= len(text) <= MAX_CHARS, len(text)
     assert text and not text.isspace()
-    assert len(text.split()) < 120, len(text.split())
+    assert len(text.split()) < MAX_WORDS, len(text.split())
     text.encode("utf-8")  # must be valid UTF-8
     assert "\n" not in text
     for slot in ("PRODUCT", "LIGHTING", "BACKGROUND", "ANGLE", "LENS", "STYLE"):
